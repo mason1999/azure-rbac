@@ -1,0 +1,48 @@
+{
+    "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+        "subscription_id": {
+            "type": "string",
+            "defaultValue": "7af7f18f-8d6a-4dcd-9374-4ff0208eb7c3"
+        },
+        "resource_group": {
+            "type": "string",
+            "defaultValue": "test-rg"
+        },
+        "is_mg_scope": {
+            "type": "bool",
+            "defaultValue": false
+        }
+    },
+    "resources": [
+        {
+            "type": "Microsoft.Resources/deployments",
+            "apiVersion": "2021-04-01",
+            "name": "nestedDeployment",
+            "scope": "[if(equals(parameters('is_mg_scope'), json('true')), json('null'), json('null'))]",
+            "subscriptionId": "[parameters('subscription_id')]",
+            "resourceGroup": "[parameters('resource_group')]",
+            "location": "[if(equals(parameters('is_mg_scope'), json('true')), json('null'), json('null'))]",
+            "properties": {
+                "mode": "Incremental",
+                "template": {
+                    "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+                    "contentVersion": "1.0.0.0",
+                    "resources": [
+                        {
+                            "type": "Microsoft.Network/virtualNetworks/providers/roleAssignments",
+                            "apiVersion": "2020-04-01-preview",
+                            "name": "[concat('test-vnet', '/', 'Microsoft.Authorization', '/', guid('roleAssignment2'))]",
+                            "properties": {
+                                "roleDefinitionId": "[concat('/subscriptions/', parameters('subscription_id'), '/providers/Microsoft.Authorization/roleDefinitions/b24988ac-6180-42a0-ab88-20f7382dd24c')]",
+                                "principalId": "c1596a3a-f3b3-4ddf-ad6e-d2d6bef4b9f5",
+                                "scope": "[concat('/subscriptions/', parameters('subscription_id'), '/resourceGroups/', parameters('resource_group'), '/providers/Microsoft.Network/virtualNetworks/test-vnet')]"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ]
+}

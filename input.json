@@ -1,0 +1,27 @@
+[
+    {
+        "principal_id": "c1596a3a-f3b3-4ddf-ad6e-d2d6bef4b9f5",
+        "role_name": "Contributor",
+        "scope": "/subscriptions/7af7f18f-8d6a-4dcd-9374-4ff0208eb7c3/resourceGroups/test-rg/providers/Microsoft.Network/virtualNetworks/test-vnet"
+    },
+    {
+        "principal_id": "c1596a3a-f3b3-4ddf-ad6e-d2d6bef4b9f5",
+        "role_name": "Owner",
+        "scope": "/subscriptions/7af7f18f-8d6a-4dcd-9374-4ff0208eb7c3/resourceGroups/test-rg"
+    },
+    {
+        "principal_id": "c1596a3a-f3b3-4ddf-ad6e-d2d6bef4b9f5",
+        "role_name": "Reader",
+        "scope": "/subscriptions/7af7f18f-8d6a-4dcd-9374-4ff0208eb7c3"
+    },
+    {
+        "principal_id": "c1596a3a-f3b3-4ddf-ad6e-d2d6bef4b9f5",
+        "role_name": "Desktop Virtualization User",
+        "scope": "/providers/Microsoft.Management/managementGroups/mason"
+    },
+    {
+        "principal_id": "c1596a3a-f3b3-4ddf-ad6e-d2d6bef4b9f5",
+        "role_name": "Backup Contributor",
+        "scope": "/providers/Microsoft.Management/managementGroups/1e265494-869d-4d1e-8f63-ca8704d33218"
+    }
+]
